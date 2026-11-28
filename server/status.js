@@ -44,7 +44,8 @@ async function invite() {
 
 // Com DISCORD_BOT_TOKEN (só no painel da ShardCloud, nunca no git) a lista de bots, a contagem
 // de pessoas e a foto do H2o vêm da guild de verdade. Sem token, valem as listas fixas acima.
-const TOKEN = process.env.DISCORD_BOT_TOKEN || ''
+// aceita o valor colado com espaço, aspas ou "Bot " na frente
+const TOKEN = (process.env.DISCORD_BOT_TOKEN || '').trim().replace(/^['"]|['"]$/g, '').replace(/^Bot\s+/i, '').trim()
 const GUILD_TTL_MS = 10 * 60_000
 let guildCache = null // { data, expiresAt }
 
