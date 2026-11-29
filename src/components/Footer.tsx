@@ -37,7 +37,8 @@ export function Footer() {
           <span>axolotl2k27</span>
         </p>
       </div>
-      <footer className="footer" id="rodape">
+      {/* sempre escuro: o texto fica em cima da foto roxa escurecida nos dois temas */}
+      <footer className="footer prism-root" data-theme="dark" id="rodape">
         <img
           src={ruinas}
           alt=""

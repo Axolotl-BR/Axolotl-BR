@@ -250,25 +250,22 @@
   border-top: 1px solid var(--border-subtle);
   background: var(--surface);
   /* espaço extra embaixo pra imagem aparecer depois do conteúdo */
-  --footer-art: clamp(220px, 34vw, 520px);
-  --footer-fade: 140px;
-  padding-block: 64px calc(var(--footer-art) + var(--footer-fade));
+  padding-block: 64px 40px;
   position: relative;
   overflow: hidden;
 }
 
-/* ruínas roxas no pé da página: o degradê termina antes do texto, que fica sobre fundo liso */
+/* ruínas roxas atrás do footer inteiro (o blur já vem no arquivo; aqui só escurece) */
 .footer-bg {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0;
   width: 100%;
-  height: calc(var(--footer-art) + var(--footer-fade));
+  height: 100%;
   object-fit: cover;
   object-position: 15% 100%;
+  filter: brightness(0.4);
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--footer-fade));
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--footer-fade));
 }
 
 .footer .container {
