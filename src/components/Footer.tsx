@@ -5,6 +5,7 @@ import { useLang } from "../lib/i18n";
 import type { Copy } from "../data/copy";
 import { Hashtag } from "trazo-stickers";
 import axolote from "../assets/images/axolote.png";
+import ruinas from "../assets/images/footer-ruinas.webp";
 
 function FooterColumn({ col }: { col: Copy["footer"]["cols"][number] }) {
   return (
@@ -37,6 +38,15 @@ export function Footer() {
         </p>
       </div>
       <footer className="footer" id="rodape">
+        <img
+          src={ruinas}
+          alt=""
+          width={1600}
+          height={900}
+          className="footer-bg"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="container">
           <div className="footer-giant">
             <h2 className="footer-giant-title">
