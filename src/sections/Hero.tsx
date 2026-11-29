@@ -1,8 +1,8 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from 'prism'
 import { SparklesSticker } from 'stick-it-up'
-import { site, links } from '../data/site'
+import { links } from '../data/site'
 import { useLang } from '../lib/i18n'
 import { eggMessages } from '../lib/easterEggs'
 import axolote from '../assets/images/axolote.png'
@@ -67,8 +67,9 @@ export function Hero({ onEgg }: HeroProps) {
         </p>
 
         <h1 className="h1 hero-title reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          {site.product}
-          <span className="hero-dot" aria-hidden="true">.</span>
+          {h.title[0]}
+          <br />
+          <span className="hero-accent">{h.title[1]}</span>
         </h1>
 
         <p className="hero-tagline reveal" style={{ ['--reveal-delay' as string]: '220ms' }}>
@@ -84,7 +85,7 @@ export function Hero({ onEgg }: HeroProps) {
             icon={ArrowUpRight}
             iconPosition="end"
           />
-          <Button href="#sobre" size="lg" variant="secondary" label={h.about} />
+          <Button href="#sobre" size="lg" variant="secondary" label={h.about} icon={ArrowDown} iconPosition="end" />
         </div>
 
         {members && (

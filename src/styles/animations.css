@@ -76,13 +76,6 @@
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-10px) rotate(2deg); }
 }
-.hero-dot {
-  display: inline-block;
-  animation: axl-blink 1.6s steps(2, start) infinite;
-}
-@keyframes axl-blink {
-  50% { opacity: 0.25; }
-}
 
 /* sublinha que desenha quando o título entra */
 .section-head .h2 {

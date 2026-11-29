@@ -1,5 +1,5 @@
 /* Axolotl BR · base compartilhada das páginas estáticas (wiki, status,
-   smp, links, midia, regras, 404). Uma fonte, seis páginas.
+   smp, links, regras, 404 e outras). Uma fonte só.
    Camada visual: Prism. Roxo #8f00ff é o acento; verde, amarelo e vermelho
    só aparecem como estado semântico, nunca como cor de marca. */
 :root { color-scheme: dark; }

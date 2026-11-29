@@ -56,6 +56,7 @@
 }
 
 .nav-link {
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-size: var(--font-size-overline);
   font-weight: 600;
@@ -119,7 +120,8 @@
   display: none;
 }
 
-@media (max-width: 880px) {
+/* 7 links sem quebrar linha só cabem acima de 1000px */
+@media (max-width: 1000px) {
   .nav-links,
   .nav-cta {
     display: none;
@@ -275,7 +277,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
   gap: var(--space-12);
   margin-bottom: var(--space-16);
 }
@@ -352,13 +354,6 @@
   color: var(--text-primary);
 }
 
-.footer-about {
-  color: var(--text-muted);
-  font-size: var(--font-size-body-sm);
-  max-width: 60ch;
-  margin-top: var(--space-8);
-}
-
 .footer-rule {
   margin-block: var(--space-8);
 }
@@ -402,5 +397,37 @@
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+/* ───────── convite fixo no celular (ver StickyJoin.tsx) ───────── */
+.sticky-join {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .sticky-join {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60; /* acima do mascote (50), abaixo do menu aberto (990) */
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform var(--motion-moderate) var(--ease-standard),
+      visibility 0s linear var(--motion-moderate);
+  }
+  .sticky-join[data-show] {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--motion-moderate) var(--ease-enter);
+  }
+  .mascot {
+    transition: bottom var(--motion-moderate) var(--ease-standard);
+  }
+  .sticky-join-on .mascot {
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }

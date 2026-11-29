@@ -3,6 +3,7 @@ import { useToast } from 'prism'
 import { Navbar } from './components/Navbar'
 import { Fx } from './components/Fx'
 import { Mascot } from './components/Mascot'
+import { StickyJoin } from './components/StickyJoin'
 import { Footer } from './components/Footer'
 import { Marquee } from './components/Marquee'
 import { Hero } from './sections/Hero'
@@ -90,6 +91,7 @@ export function App() {
         <Timeline />
       </main>
       <Footer />
+      <StickyJoin />
       <Mascot />
     </div>
   )

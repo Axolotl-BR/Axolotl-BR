@@ -98,15 +98,16 @@
   background: var(--prism-primary);
 }
 
+/* frase de duas linhas: menor que o nome solto de antes, ainda dominante */
 .hero-title {
-  font-size: clamp(var(--font-size-h1), 9vw, calc(var(--font-size-display) * 1.6));
+  font-size: clamp(2.25rem, 6.4vw, calc(var(--font-size-display) * 1.15));
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text-primary);
   text-wrap: balance;
 }
-.hero-dot {
+.hero-accent {
   color: var(--prism-primary);
 }
 
