@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-// Neve ASCII de Natal caindo atrás do conteúdo, junto do céu do Fx.
+// Neve ASCII de Natal caindo na frente de tudo (pointer-events: none, não bloqueia clique).
 // Flocos presos à tela (não à página): caem, balançam com o vento e voltam pelo topo.
 
-const FLAKES = '·.*+*'
+const FLAKES = '·*+*❄'
 const FPS = 30
 // branco-lavanda no escuro, roxo Prism no claro (neve branca some no fundo claro)
 const COLOR = { dark: '236,224,255', light: '122,0,219' }
@@ -34,8 +34,8 @@ export function Snow() {
         sway: 6 + Math.random() * 18,
         phase: Math.random() * Math.PI * 2,
         ch: FLAKES[Math.floor(Math.random() * FLAKES.length)],
-        size: 9 + depth * 9,
-        a: 0.25 + depth * 0.5,
+        size: 10 + depth * 12,
+        a: 0.35 + depth * 0.55,
       }
     }
 
@@ -46,7 +46,7 @@ export function Snow() {
       cv.width = w * dpr
       cv.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.round(Math.min(160, (w * h) / 9000))
+      const n = Math.round(Math.min(220, (w * h) / 6000))
       flakes = Array.from({ length: n }, () => spawn(Math.random() * h))
     }
 

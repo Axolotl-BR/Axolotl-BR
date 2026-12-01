@@ -3,6 +3,7 @@ import { useToast } from 'prism'
 import { Navbar } from './components/Navbar'
 import { Fx } from './components/Fx'
 import { Snow } from './components/Snow'
+import { XmasLights } from './components/Natal'
 import { Mascot } from './components/Mascot'
 import { StickyJoin } from './components/StickyJoin'
 import { Footer } from './components/Footer'
@@ -81,6 +82,7 @@ export function App() {
         {c.skip}
       </a>
       <Navbar />
+      <XmasLights />
       <main id="inicio">
         <Hero onEgg={showToast} />
         <Marquee />

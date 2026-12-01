@@ -6,6 +6,7 @@ import { links } from '../data/site'
 import { useLang } from '../lib/i18n'
 import { eggMessages } from '../lib/easterEggs'
 import axolote from '../assets/images/axolote.png'
+import { SantaHat } from '../components/Natal'
 
 type Members = { count: number; avatars: string[] }
 
@@ -58,6 +59,7 @@ export function Hero({ onEgg }: HeroProps) {
           aria-label={h.mascotAria}
         >
           <img src={axolote} alt="" width={88} height={88} loading="eager" decoding="async" />
+          <SantaHat className="hat-hero" />
           <SparklesSticker className="hero-sticker" size={40} aria-hidden="true" />
         </button>
 
