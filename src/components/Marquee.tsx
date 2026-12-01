@@ -4,7 +4,7 @@ import { useLang } from '../lib/i18n'
 // Passa duas vezes pra costurar o loop infinito.
 export function Marquee() {
   const { c } = useLang()
-  const items = c.timeline.items.map((n) => `${n.next ? 'NEXT — ' : ''}${n.date} · ${n.title}`)
+  const items = [c.natal, ...c.timeline.items.map((n) => `${n.next ? 'NEXT — ' : ''}${n.date} · ${n.title}`)]
   return (
     <div className="marquee" role="marquee" aria-label={c.marqueeAria}>
       <div className="marquee-track">

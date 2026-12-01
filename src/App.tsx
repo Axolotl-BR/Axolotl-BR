@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react'
 import { useToast } from 'prism'
 import { Navbar } from './components/Navbar'
 import { Fx } from './components/Fx'
+import { Snow } from './components/Snow'
 import { Mascot } from './components/Mascot'
 import { StickyJoin } from './components/StickyJoin'
 import { Footer } from './components/Footer'
@@ -75,6 +76,7 @@ export function App() {
   return (
     <div className="axl-root">
       <Fx />
+      <Snow />
       <a href="#inicio" className="skip-link">
         {c.skip}
       </a>

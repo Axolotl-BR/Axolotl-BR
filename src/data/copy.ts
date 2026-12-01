@@ -40,6 +40,7 @@ const pt = {
     mascotAria: 'o axolote da comunidade (ele gosta de atenção)',
   },
   marqueeAria: 'linha do tempo da comunidade',
+  natal: 'FELIZ NATAL, PLAYERS · DE PLAYER PARA PLAYER',
   about: {
     eyebrow: 'sobre nós',
     title: ['feito de ', 'player para player.'],
@@ -260,6 +261,7 @@ const en: Copy = {
     mascotAria: 'the community axolotl (it likes attention)',
   },
   marqueeAria: 'community timeline',
+  natal: 'MERRY CHRISTMAS, PLAYERS · FROM PLAYER TO PLAYER',
   about: {
     eyebrow: 'about us',
     title: ['made from ', 'player to player.'],
