@@ -11,7 +11,7 @@
     "start": "npm run build && node index.js"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.0",
     "lucide-react": "^0.454.0",
     "prism": "file:vendor/prism-1.1.0.tgz",
     "react": "^18.3.1",
