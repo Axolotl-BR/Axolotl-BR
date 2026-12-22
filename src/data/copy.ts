@@ -29,7 +29,7 @@ const pt = {
   hero: {
     kicker: 'axolotl br · desde 2020',
     hello: 'hello world',
-    title: ['Não precisa jogar sozinho.', 'Encontre sua comunidade.'],
+    title: ['Sua comunidade', 'na internet.'],
     members: (n: string) => `${n} pessoas já fazem parte`,
     membersAria: 'membros online no Discord agora',
     tagline: 'Jogos, amizades, projetos, eventos e pessoas para compartilhar suas próximas experiências.',
@@ -249,7 +249,7 @@ const en: Copy = {
   hero: {
     kicker: 'axolotl br · since 2020',
     hello: 'hello world',
-    title: ['No need to play alone.', 'Find your community.'],
+    title: ['Your community', 'on the internet.'],
     members: (n: string) => `${n} people are already in`,
     membersAria: 'members online on Discord right now',
     tagline: 'Games, friendships, projects, events and people to share your next adventures with.',
