@@ -29,7 +29,7 @@ const pt = {
   hero: {
     kicker: 'axolotl br · desde 2020',
     hello: 'hello world',
-    title: ['Não precisa jogar sozinho.', 'Encontre sua comunidade.'],
+    title: ['Sua comunidade', 'na internet.'],
     members: (n: string) => `${n} pessoas já fazem parte`,
     membersAria: 'membros online no Discord agora',
     tagline: 'Jogos, amizades, projetos, eventos e pessoas para compartilhar suas próximas experiências.',
@@ -40,6 +40,7 @@ const pt = {
     mascotAria: 'o axolote da comunidade (ele gosta de atenção)',
   },
   marqueeAria: 'linha do tempo da comunidade',
+  natal: 'FELIZ NATAL, PLAYERS · DE PLAYER PARA PLAYER',
   about: {
     eyebrow: 'sobre nós',
     title: ['feito de ', 'player para player.'],
@@ -249,7 +250,7 @@ const en: Copy = {
   hero: {
     kicker: 'axolotl br · since 2020',
     hello: 'hello world',
-    title: ['No need to play alone.', 'Find your community.'],
+    title: ['Your community', 'on the internet.'],
     members: (n: string) => `${n} people are already in`,
     membersAria: 'members online on Discord right now',
     tagline: 'Games, friendships, projects, events and people to share your next adventures with.',
@@ -260,6 +261,7 @@ const en: Copy = {
     mascotAria: 'the community axolotl (it likes attention)',
   },
   marqueeAria: 'community timeline',
+  natal: 'MERRY CHRISTMAS, PLAYERS · FROM PLAYER TO PLAYER',
   about: {
     eyebrow: 'about us',
     title: ['made from ', 'player to player.'],
