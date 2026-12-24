@@ -42,12 +42,13 @@ function trackFields(item) {
   const artist = item.type === 'episode'
     ? (item.show && item.show.name) || 'podcast'
     : (item.artists || []).map((a) => a.name).join(', ') || 'desconhecido'
-  const cover = (item.album && item.album.images && item.album.images[1])
-    || (item.images && item.images[1]) || null
+  const covers = (item.album && item.album.images) || item.images || []
+  const cover = covers[1] || null
   return {
     title: item.name || 'sem título',
     artist,
-    image: cover ? cover.url : null,
+    image: cover ? cover.url : null, // 300px
+    thumb: covers[2] ? covers[2].url : null, // 64px, pra tela comum
     url: (item.external_urls && item.external_urls.spotify) || null,
   }
 }

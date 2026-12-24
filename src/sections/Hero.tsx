@@ -4,8 +4,9 @@ import { Button } from 'prism'
 import { SparklesSticker } from 'stick-it-up'
 import { links } from '../data/site'
 import { useLang } from '../lib/i18n'
+import { getApi } from '../lib/api'
 import { eggMessages } from '../lib/easterEggs'
-import axolote from '../assets/images/axolote.png'
+import axolote from '../assets/images/axolote.webp'
 import { SantaHat } from '../components/Natal'
 
 type Members = { count: number; avatars: string[] }
@@ -15,10 +16,9 @@ function useMembers(): Members | null {
   const [m, setM] = useState<Members | null>(null)
   useEffect(() => {
     let alive = true
-    fetch('/api/status')
-      .then((r) => (r.ok ? r.json() : null))
+    getApi<Partial<Members> & { members?: number }>('/api/status')
       .then((d) => {
-        if (alive && d && Number.isInteger(d.members) && d.members > 0)
+        if (alive && d?.members && Number.isInteger(d.members) && d.members > 0)
           setM({ count: d.members, avatars: Array.isArray(d.avatars) ? d.avatars : [] })
       })
       .catch(() => {})
@@ -90,18 +90,28 @@ export function Hero({ onEgg }: HeroProps) {
           <Button href="#sobre" size="lg" variant="secondary" label={h.about} icon={ArrowDown} iconPosition="end" />
         </div>
 
-        {members && (
+        {members ? (
           <div className="hero-members">
             {members.avatars.length > 0 && (
               <ul className="hero-avatars" aria-label={h.membersAria}>
                 {members.avatars.map((src) => (
                   <li key={src}>
-                    <img src={src} alt="" width={32} height={32} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => e.currentTarget.closest('li')?.setAttribute('hidden', '')} />
+                    <img src={src} alt="" width={32} height={32} loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" onError={(e) => e.currentTarget.closest('li')?.setAttribute('hidden', '')} />
                   </li>
                 ))}
               </ul>
             )}
             <p>{h.members(members.count.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'))}</p>
+          </div>
+        ) : (
+          // guarda o lugar (invisível, sem número) pra tela não pular quando a contagem chega
+          <div className="hero-members is-pending" aria-hidden="true">
+            <ul className="hero-avatars">
+              {Array.from({ length: 10 }, (_, i) => (
+                <li key={i} />
+              ))}
+            </ul>
+            <p>{h.members('\u2007\u2007\u2007')}</p>
           </div>
         )}
 

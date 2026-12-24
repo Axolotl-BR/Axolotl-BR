@@ -163,7 +163,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     padding: 0 var(--gutter);
   }
   .nav-menu-link {
@@ -322,7 +322,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -330,7 +330,7 @@
 }
 .footer-head::before {
   content: '//';
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .footer-col {
@@ -367,12 +367,12 @@
 }
 
 .footer-copy {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-body-sm);
 }
 
 .footer-meta {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   display: inline-flex;
   align-items: center;

@@ -20,6 +20,8 @@ function TrackRow({ track, live, when, f }: { track: Track; live: boolean; when?
       {track.image ? (
         <img
           src={track.image}
+          srcSet={track.thumb ? `${track.thumb} 64w, ${track.image} 300w` : undefined}
+          sizes="64px"
           alt={f.coverAlt(track.title)}
           width={64}
           height={64}

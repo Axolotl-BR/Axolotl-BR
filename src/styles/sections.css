@@ -144,6 +144,14 @@
   color: var(--text-secondary);
   font-size: var(--font-size-body-sm);
 }
+/* mesma altura da versão com dados */
+.hero-members.is-pending {
+  visibility: hidden;
+}
+.is-pending li {
+  width: 32px;
+  height: 32px;
+}
 .hero-avatars {
   display: flex;
   list-style: none;
@@ -204,7 +212,7 @@
 }
 .community-note {
   margin-top: var(--space-4);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-body-sm);
   max-width: 40ch;
 }
@@ -297,7 +305,7 @@
   border-left: 1px solid var(--border-subtle);
 }
 .discord-hint {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
 }
 
@@ -335,7 +343,7 @@
 }
 .news-date {
   position: relative;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   padding-left: 14px;
 }
@@ -394,7 +402,7 @@
   flex-wrap: wrap;
 }
 .smp-note {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   margin-top: var(--space-6);
   max-width: 40ch;
@@ -451,7 +459,7 @@
   min-width: 0;
 }
 .owner-handle {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   margin-bottom: var(--space-2);
 }
@@ -520,14 +528,14 @@
   text-overflow: ellipsis;
 }
 .now-artist {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .now-link {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   display: inline-flex;
   transition: color var(--motion-fast) var(--ease-standard);
 }
@@ -535,7 +543,7 @@
   color: var(--text-primary);
 }
 .now-idle {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-body-sm);
 }
 

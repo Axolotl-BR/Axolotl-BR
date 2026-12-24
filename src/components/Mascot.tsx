@@ -127,6 +127,8 @@ export function Mascot() {
         src={held ? bucketGif : walkGif}
         style={{ width: `calc(${held ? BUCKET_W : WALK_W}px * var(--mascot-scale))` }}
         alt=""
+        width={held ? BUCKET_W : WALK_W}
+        height={held ? 21 : 13}
         draggable={false}
       />
       {!held && <SantaHat className="hat-mascot" />}

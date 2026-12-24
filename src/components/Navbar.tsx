@@ -12,7 +12,10 @@ import { useEscapeKey } from '../hooks/useEscapeKey'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import { useBodyLock } from '../hooks/useBodyLock'
 import { MobileMenu } from './MobileMenu'
-import wordmark from '../assets/images/wordmark.png'
+import wordmark239 from '../assets/images/wordmark-239.webp'
+import wordmark328 from '../assets/images/wordmark-328.webp'
+import wordmark478 from '../assets/images/wordmark-478.webp'
+import wordmark717 from '../assets/images/wordmark-717.webp'
 
 function DesktopLinks({ active }: { active: string }) {
   const { c } = useLang()
@@ -58,8 +61,12 @@ export function Navbar() {
       <div className="nav-inner container">
         <a href="#inicio" className="nav-logo" aria-label={`${site.brand} · início`}>
           <img
-            src={wordmark}
+            src={wordmark478}
+            srcSet={`${wordmark239} 239w, ${wordmark328} 328w, ${wordmark478} 478w, ${wordmark717} 717w`}
+            sizes="(max-width: 430px) 164px, 239px"
             alt={site.brand}
+            width={239}
+            height={34}
             className="nav-logo-img"
             loading="eager"
             decoding="async"
