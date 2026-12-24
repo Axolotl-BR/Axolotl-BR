@@ -4,6 +4,7 @@ import { Badge } from 'prism'
 import { Section } from '../components/Section'
 import { Reveal } from '../components/Reveal'
 import { useLang } from '../lib/i18n'
+import { getApi } from '../lib/api'
 
 type Entry = { version: string; msg: string; date: string }
 type Row = Entry & { source: 'site' | 'alt' }
@@ -17,9 +18,8 @@ export function Updates() {
 
   useEffect(() => {
     let alive = true
-    fetch('/api/changelog')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { site?: Entry[]; alt?: Entry[] } | null) => {
+    getApi<{ site?: Entry[]; alt?: Entry[] }>('/api/changelog')
+      .then((d) => {
         if (!alive || !d) return
         const all: Row[] = [
           ...(d.site ?? []).slice(0, 3).map((e) => ({ ...e, source: 'site' as const })),

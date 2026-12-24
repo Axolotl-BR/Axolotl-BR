@@ -5,7 +5,9 @@ import { NowPlaying } from './NowPlaying'
 import { FabiCommits } from './FabiCommits'
 import { owner, links } from '../data/site'
 import { useLang } from '../lib/i18n'
-import photo from '../assets/images/fabi.jpg'
+import fabi72 from '../assets/images/fabi-72.webp'
+import fabi144 from '../assets/images/fabi-144.webp'
+import fabi216 from '../assets/images/fabi-216.webp'
 
 export function Fabi() {
   const { c } = useLang()
@@ -17,7 +19,9 @@ export function Fabi() {
           <Card as="article">
             <div className="fabi-top">
               <img
-                src={photo}
+                src={fabi216}
+                srcSet={`${fabi72} 72w, ${fabi144} 144w, ${fabi216} 216w`}
+                sizes="72px"
                 alt={f.photoAlt}
                 width={72}
                 height={72}

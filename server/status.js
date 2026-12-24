@@ -76,6 +76,13 @@ async function fetchGuild() {
   }
 }
 
+// foto no tamanho da tela (32px, 2x). O widget manda 128px sem parâmetro; foto normal também existe em webp.
+const small = (u) => {
+  const url = new URL(u)
+  if (!url.pathname.startsWith('/widget-avatars/')) url.pathname = url.pathname.replace(/\.png$/, '.webp')
+  url.search = '?size=64'
+  return url.href
+}
 const isCdn = (u) => typeof u === 'string' && u.startsWith(CDN)
 
 // fileira da home: ALT, H2o e gente online (sem bot), com o fabi no meio
@@ -88,7 +95,7 @@ function avatarsOf(members, fabi, guild) {
     .map((m) => m.avatar_url)
   const row = [alt, guild?.h2o || H2O.avatar, ...people].filter(isCdn).slice(0, fabi ? AVATARS - 1 : AVATARS)
   if (isCdn(fabi)) row.splice(Math.floor(row.length / 2), 0, fabi)
-  return row
+  return row.map(small)
 }
 
 async function checkWidget() {

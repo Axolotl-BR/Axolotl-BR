@@ -4,6 +4,7 @@ export type Track = {
   title: string
   artist: string
   image: string | null
+  thumb: string | null
   url: string | null
 }
 
@@ -18,12 +19,13 @@ function toTrack(data: Record<string, unknown>): Track {
     title: String(data.title ?? 'sem título'),
     artist: String(data.artist ?? 'desconhecido'),
     image: typeof data.image === 'string' ? data.image : null,
+    thumb: typeof data.thumb === 'string' ? data.thumb : null,
     url: typeof data.url === 'string' ? data.url : null,
   }
 }
 
 async function fetchTrack(signal: AbortSignal): Promise<TrackState> {
-  const res = await fetch('/api/now-playing', { signal })
+  const res = await fetch('/api/now-playing', { signal, priority: 'low' })
   if (!res.ok) return { state: 'idle' }
   const data = await res.json()
   if (data?.playing === true) return { state: 'playing', ...toTrack(data) }

@@ -36,7 +36,7 @@ const pt = {
     join: 'entrar no discord',
     about: 'conhecer a comunidade',
     scroll: 'desce',
-    scrollAria: 'role para baixo',
+    scrollAria: 'desce para a próxima seção',
     mascotAria: 'o axolote da comunidade (ele gosta de atenção)',
   },
   marqueeAria: 'linha do tempo da comunidade',

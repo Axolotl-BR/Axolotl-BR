@@ -4,7 +4,7 @@ import { links, site } from "../data/site";
 import { useLang } from "../lib/i18n";
 import type { Copy } from "../data/copy";
 import { Hashtag } from "trazo-stickers";
-import axolote from "../assets/images/axolote.png";
+import axolote from "../assets/images/axolote.webp";
 import ruinas from "../assets/images/footer-ruinas.webp";
 
 function FooterColumn({ col }: { col: Copy["footer"]["cols"][number] }) {

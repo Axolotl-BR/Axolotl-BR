@@ -31,7 +31,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: color var(--motion-fast) var(--ease-standard);
 }
 .scroll-cue:hover {
@@ -256,7 +256,7 @@ html[data-lang] .axl-root {
   gap: var(--space-3);
 }
 .proj-kind {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -285,7 +285,7 @@ html[data-lang] .axl-root {
   font-size: var(--font-size-overline);
 }
 .proj-foot a {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ── atualizações reais (commits) ── */
@@ -311,7 +311,7 @@ html[data-lang] .axl-root {
 }
 .upd-ver,
 .upd-date {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
 }
 .upd-msg {
@@ -469,7 +469,7 @@ html[data-lang] .axl-root {
 
 /* ── fabi: heatmap de commits com cursores de presença ── */
 .fabi-commits-head {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--font-size-overline);
   letter-spacing: 0.08em;
   margin-bottom: var(--space-3);
@@ -500,7 +500,7 @@ html[data-lang] .axl-root {
   grid-template-rows: repeat(7, 10px);
   gap: 3px;
   font-size: 9px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   align-items: center;
 }
 .hm-grid {
@@ -638,5 +638,5 @@ html[data-lang] .axl-root {
 }
 @keyframes xmas-blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; box-shadow: none; }
+  50% { opacity: 0.2; } /* só opacity: roda na GPU, sem repintar o brilho */
 }

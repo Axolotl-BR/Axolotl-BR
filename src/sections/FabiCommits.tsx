@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Asterisk, CurlyArrow, SparkleFour } from 'trazo-stickers'
 import { useLang } from '../lib/i18n'
+import { getApi } from '../lib/api'
 
 const WEEKS = 18
 type Cell = { key: string; n: number; future: boolean }
@@ -20,9 +21,8 @@ export function FabiCommits() {
 
   useEffect(() => {
     let alive = true
-    fetch('/api/changelog')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { days?: Record<string, number> } | null) => {
+    getApi<{ days?: Record<string, number> }>('/api/changelog')
+      .then((d) => {
         if (alive && d?.days && Object.keys(d.days).length) setDays(d.days)
       })
       .catch(() => {})

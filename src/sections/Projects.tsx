@@ -5,6 +5,7 @@ import { Section } from '../components/Section'
 import { Reveal } from '../components/Reveal'
 import { links } from '../data/site'
 import { useLang } from '../lib/i18n'
+import { getApi } from '../lib/api'
 
 const GITHUB = 'https://github.com/Axolotl-BR'
 const COMET = 'https://ofabiano1.github.io/comet/'
@@ -14,8 +15,7 @@ function useAltOnline(): boolean | null {
   const [alt, setAlt] = useState<boolean | null>(null)
   useEffect(() => {
     let alive = true
-    fetch('/api/status')
-      .then((r) => (r.ok ? r.json() : null))
+    getApi<{ alt?: boolean | null }>('/api/status')
       .then((d) => {
         if (alive && d && typeof d.alt === 'boolean') setAlt(d.alt)
       })
