@@ -8,7 +8,7 @@
     <title>Axolotl SMP · servidor de Minecraft survival da comunidade Axolotl BR</title>
     <meta
       name="description"
-      content="O servidor de Minecraft da comunidade Axolotl BR. Survival com lore, eventos e construção coletiva · em desenvolvimento."
+      content="Servidor de Minecraft survival brasileiro, aberto pra qualquer um. Java pelo axolotlsmp.jogar.io e Bedrock no celular, sem pay-to-win. Veja como entrar."
     />
     <link rel="icon" href="/axl.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Axolotl BR" />
     <meta property="og:title" content="Axolotl SMP · servidor de Minecraft survival da comunidade Axolotl BR" />
-    <meta property="og:description" content="O servidor de Minecraft da comunidade Axolotl BR. Survival com lore, eventos e construção coletiva · em desenvolvimento." />
+    <meta property="og:description" content="Servidor de Minecraft survival brasileiro, aberto pra qualquer um. Java pelo axolotlsmp.jogar.io e Bedrock no celular, sem pay-to-win. Veja como entrar." />
     <meta property="og:url" content="https://axolotl-br.shardweb.app/smp.html" />
     <meta property="og:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
     <meta property="og:locale" content="pt_BR" />
@@ -27,7 +27,7 @@
     <meta property="og:image:alt" content="Axolotl BR, comunidade de player para player" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Axolotl SMP · servidor de Minecraft survival da comunidade Axolotl BR" />
-    <meta name="twitter:description" content="O servidor de Minecraft da comunidade Axolotl BR. Survival com lore, eventos e construção coletiva · em desenvolvimento." />
+    <meta name="twitter:description" content="Servidor de Minecraft survival brasileiro, aberto pra qualquer um. Java pelo axolotlsmp.jogar.io e Bedrock no celular, sem pay-to-win. Veja como entrar." />
     <meta name="twitter:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Axolotl BR", "item": "https://axolotl-br.shardweb.app/"}, {"@type": "ListItem", "position": 2, "name": "axolotl smp", "item": "https://axolotl-br.shardweb.app/smp.html"}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,8 +81,20 @@
       ol.steps b { color: #f0f0f4; }
       ol.steps a { color: #f0f0f4; }
       .cta p { margin-bottom: 20px; }
+      .status { color: #22c55e; background: color-mix(in srgb, #22c55e 14%, transparent); border-color: color-mix(in srgb, #22c55e 42%, transparent); }
+      .dot { background: #22c55e; }
+      h3 { font-size: 1rem; font-weight: 600; margin-top: 24px; }
+      .ip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #20202a; border-radius: 10px; padding: 12px 16px; margin-top: 12px; }
+      .ip small { display: block; color: #90909d; font-size: 0.8125rem; }
+      .ip code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.94rem; overflow-wrap: anywhere; }
+      .ip .btn { border: 0; cursor: pointer; }
+      .btn:focus-visible { outline: 2px solid #a34aff; outline-offset: 2px; }
+      ul.regras { color: #90909d; font-size: 0.94rem; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+      ul.regras b, section > p code { color: #f0f0f4; }
+      section > p a { color: #f0f0f4; }
     </style>
     <script src="/a.js" defer></script>
+    <script src="/smp.js" defer></script>
   </head>
   <body>
     <main>
@@ -90,65 +102,98 @@
         <span class="mono eyebrow">// minecraft</span>
         <h1>Axolotl SMP.</h1>
         <p>
-          O servidor de Minecraft da comunidade. Survival com lore, eventos e
-          construção coletiva · sem pay-to-win, sem wipe toda semana.
+          survival brasileiro, aberto pra qualquer um. entra pelo PC ou pelo celular,
+          todo mundo no mesmo mundo e sem pay-to-win.
         </p>
-        <span class="status"><span class="dot" aria-hidden="true"></span> em desenvolvimento</span>
+        <span class="status"><span class="dot" aria-hidden="true"></span> aberto</span>
       </header>
-
-      <section aria-labelledby="o-que">
-        <h2 id="o-que">o que é</h2>
-        <p>
-          Um survival Java onde o que você constrói fica de pé e o que você faz vira história:
-          relíquias, eventos narrados e lugares que a comunidade levanta junta. Nada de servidor
-          genérico onde você entra, joga dois dias e esquece.
-        </p>
-        <ul class="chips">
-          <li>minecraft · java</li>
-          <li>survival</li>
-          <li>lore</li>
-          <li>eventos</li>
-          <li>comunidade</li>
-        </ul>
-      </section>
 
       <section aria-labelledby="entrar">
         <h2 id="entrar">como entrar</h2>
-        <p>O servidor ainda está em construção. Quando abrir, é assim que funciona:</p>
+        <p>não tem whitelist. na primeira vez, o servidor pede pra criar uma senha, que protege o teu nick. usa uma que não seja de outro lugar.</p>
+
+        <h3>java, no PC</h3>
+        <div class="ip">
+          <div><small>endereço</small><code id="ip-java">axolotlsmp.jogar.io</code></div>
+          <button class="btn" type="button" data-copia="ip-java" aria-label="copiar endereço do java">copiar</button>
+        </div>
+        <div class="ip">
+          <div><small>endereço reserva</small><code id="ip-java-2">axolotl.enxada.gg</code></div>
+          <button class="btn" type="button" data-copia="ip-java-2" aria-label="copiar endereço reserva do java">copiar</button>
+        </div>
         <ol class="steps">
-          <li><span><b>Entra no Discord</b> · <a href="https://discord.gg/8WtmZTySdB">discord.gg/8WtmZTySdB</a>. Tudo passa por lá.</span></li>
-          <li><span><b>Acompanha os avisos</b> · data de abertura, IP e versão saem no canal de avisos.</span></li>
-          <li><span><b>Entra com o Java</b> · o SMP é Minecraft Java, no PC.</span></li>
+          <li><span>abre o Minecraft Java, da <b>26.3 até a mais recente</b>. conta original ou pirata, as duas entram.</span></li>
+          <li><span>vai em <b>multijogador</b>, depois <b>adicionar servidor</b>, e cola o endereço. não precisa de porta.</span></li>
         </ol>
+
+        <h3>bedrock, no celular</h3>
+        <div class="ip">
+          <div><small>endereço</small><code id="ip-bedrock">enx-cirion-7.enx.host</code></div>
+          <button class="btn" type="button" data-copia="ip-bedrock" aria-label="copiar endereço do bedrock">copiar</button>
+        </div>
+        <div class="ip">
+          <div><small>porta</small><code id="porta-bedrock">10047</code></div>
+          <button class="btn" type="button" data-copia="porta-bedrock" aria-label="copiar porta do bedrock">copiar</button>
+        </div>
+        <ol class="steps">
+          <li><span>deixa o Minecraft atualizado.</span></li>
+          <li><span>em <b>jogar</b>, abre a aba <b>servidores</b>, toca em <b>adicionar servidor</b> e põe o endereço e a porta.</span></li>
+          <li><span>não entrou? chama no <a href="https://discord.gg/8WtmZTySdB">discord</a> e fala qual é o teu celular.</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="o-que">
+        <h2 id="o-que">o que tem lá</h2>
+        <p>a moeda é o diamante: você minera, troca e negocia com os outros players. shard é outra coisa, só vem de ficar parado no <code>/afk</code> e serve pra gastar na <code>/loja</code>.</p>
+        <p>dentro do jogo, <code>/menu</code> explica o básico e <code>/quests</code> mostra as missões.</p>
+        <ul class="chips">
+          <li>survival</li>
+          <li>java 26.3+</li>
+          <li>bedrock</li>
+          <li>original e pirata</li>
+          <li>sem pay-to-win</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="regras">
+        <h2 id="regras">regras</h2>
+        <p>as <a href="/regras.html">regras do discord</a> valem lá dentro também. além delas:</p>
+        <ul class="regras">
+          <li><b>raid, trap, griefing e roubo não pode.</b> respeita o que é dos outros.</li>
+          <li><b>pvp só com motivo.</b> fugir da briga com <code>/tpa</code>, <code>/spawn</code> ou saindo do jogo dá punição.</li>
+          <li><b>nada de xray, macro, auto-click ou anti-afk</b>, nem mod ou textura que dê vantagem.</li>
+          <li><b>achou bug, avisa a equipe.</b> usar bug pra ter vantagem dá ban.</li>
+          <li><b>uma conta por pessoa</b>, sem nick gigante nem nick ou skin imprópria.</li>
+          <li><b>troca e negócio só dentro do servidor.</b> fora dele, a equipe não se responsabiliza.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="faq">
         <h2 id="faq">dúvidas de sempre</h2>
-        <p>Transparente desde já, pra ninguém entrar esperando outra coisa:</p>
         <details>
-          <summary>Quando abre?</summary>
-          <p>Sem data marcada. O progresso sai no Discord · quando tiver IP, você vai saber.</p>
+          <summary>vai ter wipe?</summary>
+          <p>a ideia é que não: o mundo é pra durar, e construção da comunidade não se apaga à toa.</p>
         </details>
         <details>
-          <summary>Vai ter wipe?</summary>
-          <p>A ideia é que não: o mundo é pra durar, e construção da comunidade não se apaga à toa.</p>
+          <summary>tem pay-to-win?</summary>
+          <p>não. vantagem de gameplay não se compra aqui.</p>
         </details>
         <details>
-          <summary>Tem pay-to-win?</summary>
-          <p>Não. Vantagem de gameplay não se compra aqui.</p>
+          <summary>precisa ser bom de minecraft?</summary>
+          <p>não. precisa ser gente boa, o resto se aprende jogando junto.</p>
         </details>
         <details>
-          <summary>Precisa ser bom de Minecraft?</summary>
-          <p>Não. Precisa ser gente boa no Discord · o resto se aprende jogando junto.</p>
+          <summary>java e bedrock jogam juntos?</summary>
+          <p>sim, no mesmo mundo. quem vem do bedrock aparece com um ponto na frente do nick.</p>
         </details>
         <details>
-          <summary>Bedrock (celular/console) entra?</summary>
-          <p>O SMP é Java, de PC. Se isso mudar um dia, vai estar escrito aqui.</p>
+          <summary>esqueci a senha, e agora?</summary>
+          <p>chama a equipe no <a href="https://discord.gg/8WtmZTySdB">discord</a>.</p>
         </details>
       </section>
 
       <section class="cta" aria-label="chamada">
-        <p>Quer ser avisado na abertura? O único lugar é o Discord.</p>
+        <p>pra achar gente pra jogar, tirar dúvida ou avisar de bug, é no discord.</p>
         <a class="btn" href="https://discord.gg/8WtmZTySdB">entrar no discord</a>
       </section>
 
