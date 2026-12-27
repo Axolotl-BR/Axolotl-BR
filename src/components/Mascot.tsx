@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import walkGif from '../assets/images/axolote-anda.gif'
 import bucketGif from '../assets/images/axolote-balde.gif'
-import { SantaHat } from './Natal'
 
 // Axolote de pixel que anda de um lado pro outro no rodapé da tela.
 // Clicou e segurou: vira balde e acompanha o mouse/dedo. Soltou: leva a velocidade
@@ -129,7 +128,6 @@ export function Mascot() {
         alt=""
         draggable={false}
       />
-      {!held && <SantaHat className="hat-mascot" />}
     </div>
   )
 }

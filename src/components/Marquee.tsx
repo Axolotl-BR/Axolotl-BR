@@ -1,10 +1,11 @@
+import { smp } from '../data/site'
 import { useLang } from '../lib/i18n'
 
-// Fita honesta: só a linha do tempo real do copy.ts.
+// Fita honesta: o SMP aberto e a linha do tempo real do copy.ts.
 // Passa duas vezes pra costurar o loop infinito.
 export function Marquee() {
   const { c } = useLang()
-  const items = [c.natal, ...c.timeline.items.map((n) => `${n.next ? 'NEXT — ' : ''}${n.date} · ${n.title}`)]
+  const items = [c.smp.strip(smp.java), ...c.timeline.items.map((n) => `${n.next ? 'NEXT — ' : ''}${n.date} · ${n.title}`)]
   return (
     <div className="marquee" role="marquee" aria-label={c.marqueeAria}>
       <div className="marquee-track">

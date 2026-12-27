@@ -370,11 +370,11 @@
   }
 }
 
-/* ───────── smp — vitrine com arte pixel ───────── */
+/* ───────── smp — o servidor, o spawn e o ip ───────── */
 .smp-spot {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(32px, 6vw, 72px);
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(32px, 5vw, 56px);
   align-items: center;
 }
 .smp-status {
@@ -393,11 +393,33 @@
   gap: var(--space-3);
   flex-wrap: wrap;
 }
-.smp-note {
+.smp-ips {
+  margin: 0 0 var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+.smp-ip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.smp-ip dt {
   color: var(--text-muted);
-  font-size: var(--font-size-overline);
-  margin-top: var(--space-6);
-  max-width: 40ch;
+  font-size: var(--font-size-body-sm);
+}
+.smp-ip dd {
+  margin: 0;
+}
+.smp-ip code {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.smp-ip-copy {
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 .smp-logo {
   display: block;
@@ -407,25 +429,22 @@
 }
 .smp-art {
   position: relative;
-  justify-self: center;
-  width: min(260px, 100%);
-}
-.smp-sticker {
-  position: absolute;
-  top: -18px;
-  right: -18px;
+  width: 100%;
 }
 .smp-art img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  image-rendering: pixelated;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .smp-spot {
     grid-template-columns: 1fr;
+  }
+  .smp-art {
+    order: -1;
   }
 }
 

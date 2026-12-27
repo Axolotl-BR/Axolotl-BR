@@ -38,7 +38,6 @@ export function Projects() {
       if (alt === false) return { label: p.offline, tone: 'warning' as const }
       return { label: p.unknown, tone: 'neutral' as const }
     }
-    if (id === 'smp') return { label: p.dev, tone: 'warning' as const }
     return { label: p.live, tone: 'success' as const }
   }
   const href = (id: string) =>

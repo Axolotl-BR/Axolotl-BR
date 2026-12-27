@@ -15,6 +15,13 @@ export const links = {
   discord: 'https://discord.gg/8WtmZTySdB',
 } as const
 
+// endereço do Axolotl SMP. mudou aqui, mude também em public/smp.html e public/wiki/
+export const smp = {
+  java: 'axolotlsmp.jogar.io',
+  bedrock: 'enx-cirion-7.enx.host',
+  bedrockPort: '10047',
+} as const
+
 export const owner = {
   handle: 'OFabiano1',
 } as const

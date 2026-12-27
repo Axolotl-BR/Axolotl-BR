@@ -6,7 +6,6 @@ import { links } from '../data/site'
 import { useLang } from '../lib/i18n'
 import { eggMessages } from '../lib/easterEggs'
 import axolote from '../assets/images/axolote.png'
-import { SantaHat } from '../components/Natal'
 
 type Members = { count: number; avatars: string[] }
 
@@ -59,7 +58,6 @@ export function Hero({ onEgg }: HeroProps) {
           aria-label={h.mascotAria}
         >
           <img src={axolote} alt="" width={88} height={88} loading="eager" decoding="async" />
-          <SantaHat className="hat-hero" />
           <SparklesSticker className="hero-sticker" size={40} aria-hidden="true" />
         </button>
 
@@ -79,15 +77,16 @@ export function Hero({ onEgg }: HeroProps) {
         </p>
 
         <div className="hero-actions reveal" style={{ ['--reveal-delay' as string]: '300ms' }}>
+          <Button href="#smp" size="lg" label={h.smp} icon={ArrowDown} iconPosition="end" />
           <Button
             href={links.discord}
             external
             size="lg"
+            variant="secondary"
             label={h.join}
             icon={ArrowUpRight}
             iconPosition="end"
           />
-          <Button href="#sobre" size="lg" variant="secondary" label={h.about} icon={ArrowDown} iconPosition="end" />
         </div>
 
         {members && (
@@ -105,7 +104,7 @@ export function Hero({ onEgg }: HeroProps) {
           </div>
         )}
 
-        <a href="#sobre" className="scroll-cue hero-scroll" aria-label={h.scrollAria}>
+        <a href="#smp" className="scroll-cue hero-scroll" aria-label={h.scrollAria}>
           <span>{h.scroll}</span>
           <span className="line" />
         </a>
