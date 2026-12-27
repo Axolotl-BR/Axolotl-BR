@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#09090d" />
-    <title>Wiki do Axolotl SMP · como entrar, regras, mundos e eventos</title>
+    <title>Ajuda do Axolotl SMP · comandos, shards, loja e missões</title>
     <meta
       name="description"
-      content="A wiki do Axolotl SMP: como entrar, regras, mundos, eventos e a lore que a comunidade vai escrever · em construção."
+      content="Todos os comandos do Axolotl SMP, como ganhar shard no /afk, o preço de cada item da loja, as missões e o que fazer quando algo dá errado."
     />
     <link rel="icon" href="/axl.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -17,8 +17,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Axolotl BR" />
-    <meta property="og:title" content="Wiki do Axolotl SMP · como entrar, regras, mundos e eventos" />
-    <meta property="og:description" content="A wiki do Axolotl SMP: como entrar, regras, mundos, eventos e a lore que a comunidade vai escrever · em construção." />
+    <meta property="og:title" content="Ajuda do Axolotl SMP · comandos, shards, loja e missões" />
+    <meta property="og:description" content="Todos os comandos do Axolotl SMP, como ganhar shard no /afk, o preço de cada item da loja, as missões e o que fazer quando algo dá errado." />
     <meta property="og:url" content="https://axolotl-br.shardweb.app/wiki/" />
     <meta property="og:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
     <meta property="og:locale" content="pt_BR" />
@@ -26,10 +26,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Axolotl BR, comunidade de player para player" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Wiki do Axolotl SMP · como entrar, regras, mundos e eventos" />
-    <meta name="twitter:description" content="A wiki do Axolotl SMP: como entrar, regras, mundos, eventos e a lore que a comunidade vai escrever · em construção." />
+    <meta name="twitter:title" content="Ajuda do Axolotl SMP · comandos, shards, loja e missões" />
+    <meta name="twitter:description" content="Todos os comandos do Axolotl SMP, como ganhar shard no /afk, o preço de cada item da loja, as missões e o que fazer quando algo dá errado." />
     <meta name="twitter:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Axolotl BR", "item": "https://axolotl-br.shardweb.app/"}, {"@type": "ListItem", "position": 2, "name": "wiki do smp", "item": "https://axolotl-br.shardweb.app/wiki/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Axolotl BR", "item": "https://axolotl-br.shardweb.app/"}, {"@type": "ListItem", "position": 2, "name": "ajuda do smp", "item": "https://axolotl-br.shardweb.app/wiki/"}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,89 +38,141 @@
     />
     <link rel="stylesheet" href="/shared.css" />
     <style>
-      main { width: min(860px, 100%); }
-      .cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-      .cards a, .cards li > div {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        border: 1px solid #20202a;
-        border-radius: 14px;
-        padding: 16px 18px;
-        text-decoration: none;
-        min-height: 100%;
-      }
-      .cards a:hover { border-color: #41414d; }
-      .cards b { color: #f0f0f4; font-size: 0.95rem; }
-      .cards span { color: #90909d; font-size: 0.86rem; }
-      .tag {
-        align-self: flex-start;
-        font-family: 'JetBrains Mono', ui-monospace;
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #c085ff;
-        border: 1px solid #292933;
-        border-radius: 9999px;
-        padding: 4px 10px;
-      }
-      .tag.soon { color: #666674; }
-      .tag.comm { color: #a34aff; }
+      .status { color: #22c55e; background: color-mix(in srgb, #22c55e 14%, transparent); border-color: color-mix(in srgb, #22c55e 42%, transparent); }
+      .dot { background: #22c55e; }
+      .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #292933; border-radius: 10px; color: #f0f0f4; font-size: 0.875rem; text-decoration: none; }
+      .indice a:hover { border-color: #41414d; }
+      section { scroll-margin-top: 16px; }
+      section > p a, section > p code, td code { color: #f0f0f4; }
+      code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.875rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+      th { text-align: left; font-size: 0.8125rem; font-weight: 500; color: #90909d; padding: 0 12px 8px 0; }
+      td { border-top: 1px solid #20202a; padding: 12px 12px 12px 0; vertical-align: top; color: #90909d; }
+      td:first-child { color: #f0f0f4; overflow-wrap: anywhere; }
+      .comandos td:first-child { width: 42%; }
+      .preco { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td.preco { color: #f0f0f4; }
+      ul.lista { color: #90909d; font-size: 0.94rem; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+      table + p, ul.lista + p { margin-top: 16px; }
     </style>
     <script src="/a.js" defer></script>
   </head>
   <body>
     <main>
       <header>
-        <span class="mono eyebrow">// wiki</span>
-        <h1>Wiki do SMP.</h1>
-        <p>
-          Tudo do servidor num lugar só. O SMP ainda está em construção, então esta wiki
-          é o mapa do que vem aí · sem mecânica inventada, só o que já está decidido.
-        </p>
-        <span class="status"><span class="dot" aria-hidden="true"></span> em desenvolvimento</span>
+        <span class="mono eyebrow">// ajuda do smp</span>
+        <h1>ajuda do Axolotl SMP.</h1>
+        <p>comandos, shards, loja, missões e o que fazer quando algo dá errado. dentro do jogo, <code>/ajuda</code> abre a versão curta.</p>
+        <span class="status"><span class="dot" aria-hidden="true"></span> aberto</span>
       </header>
 
-      <section aria-labelledby="intro">
-        <h2 id="intro">introdução</h2>
-        <p>O essencial pra entender e entrar. Isso aqui já vale hoje.</p>
-        <ul class="cards">
-          <li><a href="/smp.html"><span class="tag">pronto</span><b>sobre o smp</b><span>o que é o servidor da comunidade.</span></a></li>
-          <li><a href="/smp.html#entrar"><span class="tag">pronto</span><b>como entrar</b><span>o passo a passo pra quando abrir.</span></a></li>
-          <li><a href="https://discord.gg/8WtmZTySdB"><span class="tag">pronto</span><b>suporte</b><span>ajuda e avisos, tudo no Discord.</span></a></li>
-          <li><a href="/regras.html"><span class="tag">pronto</span><b>regras</b><span>as regras da comunidade.</span></a></li>
+      <nav class="indice" aria-label="nesta página">
+        <a href="/smp.html#entrar">como entrar</a>
+        <a href="#comecar">primeiros passos</a>
+        <a href="#comandos">comandos</a>
+        <a href="#shards">shards e loja</a>
+        <a href="#missoes">missões</a>
+        <a href="/smp.html#regras">regras</a>
+        <a href="#problemas">deu problema</a>
+      </nav>
+
+      <section aria-labelledby="comecar">
+        <h2 id="comecar">primeiros passos</h2>
+        <ul class="lista">
+          <li>na primeira vez, o servidor pede pra criar uma senha. ela protege o teu nick, então não passa pra ninguém.</li>
+          <li>você nasce no spawn. sai pelo leste ou pelo oeste e já tá no survival.</li>
+          <li>no spawn não dá pra quebrar, colocar nem usar bancada. anda uns 60 blocos a partir do centro e volta ao normal.</li>
+          <li>o portal do nether fica no sul do spawn.</li>
+          <li>dorme numa cama assim que der, senão você renasce no spawn.</li>
+          <li>a moeda é o diamante: minera, troca e negocia com a galera, sempre dentro do servidor.</li>
         </ul>
       </section>
 
-      <section aria-labelledby="main">
-        <h2 id="main">principais</h2>
-        <p>Sistemas do servidor. Planejados, não lançados · detalhes saem no Discord.</p>
-        <ul class="cards">
-          <li><div><span class="tag soon">em construção</span><b>mundos e warps</b><span>o mapa e os pontos da comunidade, quando o mundo abrir.</span></div></li>
-          <li><div><span class="tag soon">planejado</span><b>economia</b><span>se existir, sem pay-to-win. Nada à venda hoje.</span></div></li>
-          <li><div><span class="tag soon">planejado</span><b>terrenos</b><span>proteção de construção · o que você levanta fica de pé.</span></div></li>
-          <li><div><span class="tag soon">planejado</span><b>mcmmo</b><span>habilidades, se entrar no pacote final.</span></div></li>
-          <li><div><span class="tag soon">planejado</span><b>eventos</b><span>campeonatos e eventos narrados com a comunidade.</span></div></li>
-          <li><div><span class="tag soon">sem definição</span><b>vips</b><span>se existir um dia, nunca com vantagem de gameplay.</span></div></li>
+      <section aria-labelledby="comandos">
+        <h2 id="comandos">comandos</h2>
+        <p>onde tá escrito nick, texto, atual ou nova, põe o teu.</p>
+        <table class="comandos">
+          <thead><tr><th scope="col">comando</th><th scope="col">o que faz</th></tr></thead>
+          <tbody>
+            <tr><td><code>/ajuda</code></td><td>a versão curta desta página, dentro do jogo</td></tr>
+            <tr><td><code>/menu</code></td><td>como jogar, discord e ip pra chamar amigo</td></tr>
+            <tr><td><code>/player</code></td><td>teu tempo de jogo, kills, mortes, diamantes minerados e shards</td></tr>
+            <tr><td><code>/server</code></td><td>quantos tão online, ip, discord e regra</td></tr>
+            <tr><td><code>/quests</code></td><td>tuas missões e quanto falta</td></tr>
+            <tr><td><code>/afk</code></td><td>fica parado e ganha shard. manda de novo pra sair</td></tr>
+            <tr><td><code>/shards</code></td><td>quantos shards você tem</td></tr>
+            <tr><td><code>/loja</code></td><td>gasta teus shards</td></tr>
+            <tr><td><code>/skin nick</code></td><td>usa a skin desse nick</td></tr>
+            <tr><td><code>/skins</code></td><td>escolhe a skin numa tela</td></tr>
+            <tr><td><code>/msg nick texto</code></td><td>manda mensagem só pra pessoa</td></tr>
+            <tr><td><code>/changepassword atual nova</code></td><td>troca tua senha</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="shards">
+        <h2 id="shards">shards e loja</h2>
+        <p>shard só vem do <code>/afk</code>. cada 20 minutos parado dão 1, até 6 por dia, e só uma pessoa por internet ganha de cada vez.</p>
+        <p>olhar em volta pode. andou, usou a mão ou tomou dano, sai do afk e perde o tempo contado.</p>
+        <table>
+          <thead><tr><th scope="col">na /loja</th><th scope="col" class="preco">shards</th></tr></thead>
+          <tbody>
+            <tr><td>16 cenouras douradas</td><td class="preco">1</td></tr>
+            <tr><td>16 frascos d'encantamento</td><td class="preco">1</td></tr>
+            <tr><td>32 blocos de quartzo</td><td class="preco">2</td></tr>
+            <tr><td>16 anfibrilhos perolados</td><td class="preco">2</td></tr>
+            <tr><td>tua cabeça</td><td class="preco">3</td></tr>
+            <tr><td>crânio de esqueleto</td><td class="preco">4</td></tr>
+            <tr><td>baú de ender</td><td class="preco">6</td></tr>
+            <tr><td>cabeça de creeper</td><td class="preco">8</td></tr>
+            <tr><td>16 luzes invisíveis</td><td class="preco">12</td></tr>
+            <tr><td>cabeça do dragão</td><td class="preco">40</td></tr>
+            <tr><td>axolote azul, no balde</td><td class="preco">120</td></tr>
+          </tbody>
+        </table>
+        <p>a luz invisível não dá pra pegar de volta depois de colocar. filhote do axolote azul não nasce azul.</p>
+      </section>
+
+      <section aria-labelledby="missoes">
+        <h2 id="missoes">missões</h2>
+        <p>são 6, contadas desde a tua primeira entrada no mundo. ainda não dão prêmio. <code>/quests</code> mostra quanto falta.</p>
+        <ul class="lista">
+          <li>dormir numa cama</li>
+          <li>matar 50 mobs</li>
+          <li>pescar 10 vezes</li>
+          <li>cruzar 5 animais</li>
+          <li>trocar 10 vezes com aldeão</li>
+          <li>minerar 10 diamantes</li>
         </ul>
       </section>
 
-      <section aria-labelledby="extra">
-        <h2 id="extra">extras + lore</h2>
-        <p>A história nasce jogando. Lore e iceberg começam a ser escritos na abertura, pela comunidade.</p>
-        <ul class="cards">
-          <li><div><span class="tag soon">em breve</span><b>itens custom</b><span>relíquias e itens com história, quando o servidor abrir.</span></div></li>
-          <li><div><span class="tag soon">em breve</span><b>colecionáveis</b><span>pra quem gosta de completar tudo.</span></div></li>
-          <li><div><span class="tag soon">em breve</span><b>textura</b><span>pacote visual oficial, se a comunidade quiser.</span></div></li>
-          <li><div><span class="tag comm">a comunidade escreve</span><b>lore</b><span>lugares, personagens e eventos viram história aqui.</span></div></li>
-          <li><div><span class="tag comm">a comunidade escreve</span><b>iceberg</b><span>causos, memes e mistérios · nasce com o servidor.</span></div></li>
-        </ul>
+      <section aria-labelledby="problemas">
+        <h2 id="problemas">deu problema</h2>
+        <details>
+          <summary>não consigo quebrar nem colocar nada</summary>
+          <p>você ainda tá no spawn. anda uns 60 blocos a partir do centro.</p>
+        </details>
+        <details>
+          <summary>esqueci a senha</summary>
+          <p>chama a equipe no <a href="https://discord.gg/8WtmZTySdB">discord</a>.</p>
+        </details>
+        <details>
+          <summary>errei a senha e não consigo mais entrar</summary>
+          <p>depois de 10 erros, a tua internet fica 1 hora sem entrar. espera passar e tenta de novo.</p>
+        </details>
+        <details>
+          <summary>o /afk não deixa eu entrar</summary>
+          <p>pode ser que você tenha tomado dano faz menos de 30 segundos, esteja sentado em algo, já tenha pegado os 6 de hoje ou alguém da tua internet já esteja no afk.</p>
+        </details>
+        <details>
+          <summary>achei um bug, ou alguém quebrou uma regra</summary>
+          <p>avisa a equipe no <a href="https://discord.gg/8WtmZTySdB">discord</a>. usar bug pra ter vantagem dá ban.</p>
+        </details>
       </section>
 
       <section class="cta" aria-label="chamada">
-        <p>Quer ajudar a escrever essa wiki jogando? O único lugar é o Discord.</p>
+        <p>não achou aqui? pergunta no discord.</p>
         <a class="btn" href="https://discord.gg/8WtmZTySdB">entrar no discord</a>
       </section>
 
