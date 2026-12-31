@@ -90,11 +90,23 @@
       .ip .btn { border: 0; cursor: pointer; }
       .btn:focus-visible { outline: 2px solid #a34aff; outline-offset: 2px; }
       ul.regras { color: #90909d; font-size: 0.94rem; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
-      ul.regras b, section > p code { color: #f0f0f4; }
+      ul.regras b, ul.regras code, section > p code, section > p b { color: #f0f0f4; }
+      ul.regras + p { margin-top: 16px; }
+      ol.top { color: #90909d; font-size: 0.94rem; padding-left: 1.6em; }
+      ol.top li { padding: 6px 0; border-bottom: 1px solid #20202a; }
+      ol.top span { overflow-wrap: anywhere; }
+      ol.top b { float: right; color: #f0f0f4; font-variant-numeric: tabular-nums; }
       section > p a { color: #f0f0f4; }
+      .tabela { overflow-x: auto; margin-top: 12px; }
+      .tabela:focus-visible { outline: 2px solid #a34aff; outline-offset: 2px; }
+      table { width: 100%; border-collapse: collapse; color: #90909d; font-size: 0.875rem; white-space: nowrap; }
+      th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid #20202a; text-align: left; }
+      th { font-weight: 600; }
+      td:first-child { color: #f0f0f4; }
+      th:nth-child(n+4), td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
     </style>
     <script src="/a.js" defer></script>
-    <script src="/smp.js?v=2" defer></script>
+    <script src="/smp.js?v=4" defer></script>
   </head>
   <body>
     <main>
@@ -153,6 +165,37 @@
           <li>original e pirata</li>
           <li>sem pay-to-win</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="jogadores">
+        <h2 id="jogadores">jogadores</h2>
+        <p id="jogadores-aviso" aria-live="polite">ainda não chegou nada do servidor.</p>
+        <div class="tabela" role="region" aria-labelledby="jogadores" tabindex="0" hidden>
+          <table>
+            <thead><tr><th scope="col">nome</th><th scope="col">rank</th><th scope="col">título</th><th scope="col">prism</th><th scope="col">kills</th><th scope="col">tempo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="ranking">
+        <h2 id="ranking">ranking</h2>
+        <p>os 10 primeiros em prism e em blocos quebrados. <span id="top-quando" aria-live="polite">o servidor manda a cada 5 minutos.</span></p>
+        <h3>mais prism</h3>
+        <ol class="top" id="top-prism"><li>ainda não chegou nada do servidor</li></ol>
+        <h3>mais blocos quebrados</h3>
+        <ol class="top" id="top-blocos"><li>ainda não chegou nada do servidor</li></ol>
+      </section>
+
+      <section aria-labelledby="obsidian">
+        <h2 id="obsidian">obsidian+</h2>
+        <p><b>R$ 49,90 por 30 dias.</b> é enfeite e ajuda o servidor. não dá força, item raro nem prism.</p>
+        <ul class="regras">
+          <li>tag <code>[obsidian+]</code> no chat</li>
+          <li><code>/pet</code>, um axolote que te segue, sem gastar prism</li>
+          <li><code>/glow</code>, brilho colorido em volta de você</li>
+        </ul>
+        <p>pra assinar, abre um ticket no <a href="https://discord.gg/8WtmZTySdB">discord</a>: a equipe passa o pix e libera no teu nick. não renova sozinho.</p>
       </section>
 
       <section aria-labelledby="regras">

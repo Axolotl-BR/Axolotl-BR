@@ -288,6 +288,10 @@
   margin-bottom: 0;
 }
 
+.discord-more {
+  text-decoration: underline;
+}
+
 .discord-enter {
   display: flex;
   flex-direction: column;
@@ -445,6 +449,126 @@
   }
   .smp-art {
     order: -1;
+  }
+}
+
+.smp-block {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+.smp-block h3 {
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+}
+.smp-note {
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  max-width: 60ch;
+}
+.smp-steps {
+  list-style: none;
+  counter-reset: passo;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.smp-steps li {
+  counter-increment: passo;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+  color: var(--text-muted);
+}
+.smp-steps li::before {
+  content: counter(passo);
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.smp-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.smp-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+}
+.smp-forge {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-6);
+}
+.smp-forge li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.smp-forge img {
+  image-rendering: pixelated;
+}
+.smp-forge strong {
+  color: var(--text-primary);
+}
+.smp-forge span,
+.smp-more dd {
+  color: var(--text-muted);
+  font-size: var(--font-size-body-sm);
+}
+.smp-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  column-gap: var(--space-6);
+}
+.smp-more div {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-4);
+}
+.smp-more dt {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.smp-more dd {
+  margin: 0;
+}
+.smp-tops,
+.smp-plus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+.smp-tops ol {
+  padding-left: 1.6em;
+  color: var(--text-muted);
+}
+.smp-tops li {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.smp-tops b {
+  float: right;
+  color: var(--text-primary);
+}
+.smp-plus {
+  border-block: 1px solid var(--border-subtle);
+  padding-block: var(--space-6);
+}
+.smp-plus ul {
+  padding-left: 1.2em;
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+}
+
+@media (max-width: 720px) {
+  .smp-steps,
+  .smp-shots,
+  .smp-tops,
+  .smp-plus {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -652,4 +776,47 @@
 .fabi-section .section-head .h2 {
   font-size: var(--font-size-h3);
   letter-spacing: -0.05em;
+}
+
+/* ── contato: proposta → ticket no discord ── */
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 640px;
+  padding-left: var(--space-6);
+  border-left: 3px solid var(--prism-primary);
+}
+.contact-title {
+  margin: 0;
+}
+.contact-lead {
+  margin: 0;
+}
+.contact-hint {
+  color: var(--text-muted);
+  font-size: var(--font-size-overline);
+}
+
+/* ── hero: gente online agora (widget do discord, sem bots) ── */
+.hero-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: var(--space-3);
+  color: var(--text-primary);
+}
+.hero-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #23a55a;
+  box-shadow: 0 0 0 0 rgba(35, 165, 90, 0.6);
+  animation: online-pulse 2s ease-out infinite;
+}
+@keyframes online-pulse {
+  to {
+    box-shadow: 0 0 0 8px rgba(35, 165, 90, 0);
+  }
 }

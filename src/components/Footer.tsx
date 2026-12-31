@@ -2,29 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "prism";
 import { links, site } from "../data/site";
 import { useLang } from "../lib/i18n";
-import type { Copy } from "../data/copy";
 import { Hashtag } from "trazo-stickers";
 import axolote from "../assets/images/axolote.png";
 import ruinas from "../assets/images/footer-ruinas.webp";
-
-function FooterColumn({ col }: { col: Copy["footer"]["cols"][number] }) {
-  return (
-    <div className="footer-col">
-      <span className="footer-head">{col.head}</span>
-      {col.links.map((link) => (
-        <a
-          key={link.label}
-          href={link.href === "DISCORD" ? links.discord : link.href}
-          target={link.external ? "_blank" : undefined}
-          rel={link.external ? "noreferrer" : undefined}
-          className="footer-link"
-        >
-          {link.label}
-        </a>
-      ))}
-    </div>
-  );
-}
 
 export function Footer() {
   const { c } = useLang();
@@ -49,24 +29,8 @@ export function Footer() {
           decoding="async"
         />
         <div className="container">
-          <div className="footer-giant">
-            <h2 className="footer-giant-title">
-              {f.title[0]}
-              <br />
-              {f.title[1]}
-            </h2>
-            <Button
-              href={links.discord}
-              external
-              size="lg"
-              label={f.join}
-              icon={ArrowUpRight}
-              iconPosition="end"
-            />
-          </div>
-
-          <div className="footer-grid">
-            <div className="footer-brand">
+          <div className="footer-main">
+            <a href="#inicio" className="footer-brand">
               <img
                 src={axolote}
                 alt=""
@@ -76,18 +40,36 @@ export function Footer() {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="footer-title">{site.brand}</div>
-            </div>
-            {f.cols.map((col) => (
-              <FooterColumn key={col.head} col={col} />
-            ))}
+              <span>
+                <span className="footer-title">{site.brand}</span>
+                <span className="footer-tagline mono">{f.tagline}</span>
+              </span>
+            </a>
+            <Button
+              href={links.discord}
+              external
+              label={f.join}
+              icon={ArrowUpRight}
+              iconPosition="end"
+            />
           </div>
 
-          <hr className="rule footer-rule" />
+          <nav className="footer-links" aria-label="rodapé">
+            {f.links.map((link) => (
+              <a key={link.href} href={link.href} className="footer-link">
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="footer-bottom">
+          <div className="footer-bottom mono">
             <p className="footer-copy">{c.copyright}</p>
-            <p className="footer-meta mono">
+            <p className="footer-legal">
+              {f.legal.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
               <a href="#inicio" className="footer-top">
                 {f.top}
               </a>

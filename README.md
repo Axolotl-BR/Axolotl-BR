@@ -73,6 +73,8 @@ a seção `ouvindo` mostra o que o fabi tá ouvindo, ao vivo, via `GET /api/now-
 
 pra ativar, configura no host como variáveis de ambiente: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`. nunca commitar esses valores.
 
+o ranking do SMP usa `SMP_TOKEN`, o mesmo que está no `envio.properties` do plugin no servidor de minecraft. sem ele o site recusa o envio.
+
 o passo a passo pra gerar o `refresh_token` (com a conta do fabi) tá no `FAZER.txt` local — não versionado, não sobe pro git.
 
 ---

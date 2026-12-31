@@ -7,7 +7,7 @@ import { useLang } from '../lib/i18n'
 import { eggMessages } from '../lib/easterEggs'
 import axolote from '../assets/images/axolote.png'
 
-type Members = { count: number; avatars: string[] }
+type Members = { count: number; online: number | null; avatars: string[] }
 
 // contagem real do convite do Discord + avatares de quem está online (widget). Sem dado, não mostra nada.
 function useMembers(): Members | null {
@@ -18,7 +18,7 @@ function useMembers(): Members | null {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (alive && d && Number.isInteger(d.members) && d.members > 0)
-          setM({ count: d.members, avatars: Array.isArray(d.avatars) ? d.avatars : [] })
+          setM({ count: d.members, online: Number.isInteger(d.online) && d.online > 0 ? d.online : null, avatars: Array.isArray(d.avatars) ? d.avatars : [] })
       })
       .catch(() => {})
     return () => {
@@ -100,7 +100,15 @@ export function Hero({ onEgg }: HeroProps) {
                 ))}
               </ul>
             )}
-            <p>{h.members(members.count.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'))}</p>
+            <p>
+              {h.members(members.count.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'))}
+              {members.online !== null && (
+                <span className="hero-online">
+                  <span className="hero-online-dot" aria-hidden="true" />
+                  {h.online(String(members.online))}
+                </span>
+              )}
+            </p>
           </div>
         )}
 

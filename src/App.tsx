@@ -14,6 +14,7 @@ import { Projects } from './sections/Projects'
 import { Updates } from './sections/Updates'
 import { Fabi } from './sections/Fabi'
 import { Timeline } from './sections/Timeline'
+import { Contact } from './sections/Contact'
 import { useLang } from './lib/i18n'
 import { useTypingEgg, consoleNote, eggMessages } from './lib/easterEggs'
 
@@ -89,6 +90,7 @@ export function App() {
         <Updates />
         <Fabi />
         <Timeline />
+        <Contact />
       </main>
       <Footer />
       <StickyJoin />

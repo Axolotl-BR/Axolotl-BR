@@ -8,7 +8,7 @@
     <title>Projetos do Axolotl BR · ALT Bot, Axolotl SMP e site open source</title>
     <meta
       name="description"
-      content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site e o Comet, baixador de vídeos."
+      content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site, o Comet, o design system Prism, o editor type. e outros projetos open source."
     />
     <link rel="icon" href="/axl.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Axolotl BR" />
     <meta property="og:title" content="Projetos do Axolotl BR · ALT Bot, Axolotl SMP e site open source" />
-    <meta property="og:description" content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site e o Comet, baixador de vídeos." />
+    <meta property="og:description" content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site, o Comet, o design system Prism, o editor type. e outros projetos open source." />
     <meta property="og:url" content="https://axolotl-br.shardweb.app/projetos.html" />
     <meta property="og:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
     <meta property="og:locale" content="pt_BR" />
@@ -27,7 +27,7 @@
     <meta property="og:image:alt" content="Axolotl BR, comunidade de player para player" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Projetos do Axolotl BR · ALT Bot, Axolotl SMP e site open source" />
-    <meta name="twitter:description" content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site e o Comet, baixador de vídeos." />
+    <meta name="twitter:description" content="O que o Axolotl BR está construindo: o ALT Bot, o Axolotl SMP de Minecraft, este site, o Comet, o design system Prism, o editor type. e outros projetos open source." />
     <meta name="twitter:image" content="https://axolotl-br.shardweb.app/og-v2.png" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Axolotl BR", "item": "https://axolotl-br.shardweb.app/"}, {"@type": "ListItem", "position": 2, "name": "projetos", "item": "https://axolotl-br.shardweb.app/projetos.html"}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="/shared.css" />
     <style>
       body { min-height: 100vh; line-height: 1.6; }
-      main { width: min(560px, 100%); }
+      main { width: min(640px, 100%); }
       header { text-align: center; margin-bottom: 36px; }
       .ax img { width: 72px; height: 72px; margin: 0 auto 10px; }
       h1 {
@@ -86,6 +86,10 @@
       .faq h2 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 14px; }
       .divulga { color: #90909d; font-size: 0.94rem; max-width: 60ch; }
       .divulga a { color: #f0f0f4; }
+      .cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border: 1px solid #20202a; border-radius: 12px; margin-bottom: 14px; background: #0a0a0d; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .tags span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #90909d; border: 1px solid #20202a; border-radius: 6px; padding: 2px 8px; }
+      .outros { display: grid; gap: 10px; }
       .changelog { list-style: none; display: grid; gap: 10px; margin-bottom: 12px; }
       .changelog li { background: #101015; border: 1px solid #20202a; border-radius: 10px; padding: 10px 14px; font-size: 0.94rem; }
       .changelog small { display: block; color: #666674; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
@@ -98,27 +102,64 @@
         <div class="ax" aria-hidden="true"><img src="/axolote.png" alt="" width="72" height="72" /></div>
         <span class="mono eyebrow">// projetos</span>
         <h1>O que a gente constrói</h1>
-        <p class="sub">Bot, servidor, site e app · feitos pela comunidade, de player pra player.</p>
+        <p class="sub">Bot, servidor, site, apps e experimentos · feitos pela comunidade, de player pra player.</p>
       </header>
 
-      <section class="faq" aria-label="ALT Bot">
+      <section class="faq" id="alt" aria-label="ALT Bot">
+        <img class="cover" src="/projetos/alt.webp" alt="banner do ALT Bot" width="960" height="480" loading="lazy" />
         <h2>ALT Bot</h2>
         <p class="divulga">O bot oficial do Axolotl BR no Discord. Comandos com <code>&gt;</code> e <code>/</code>, níveis e XP, economia, loja, jogos, perfil de Deadlock, Minecraft e osu!, e tickets. Feito em Python (discord.py) com SQLite. Usa o <code>&gt;ajuda</code> no Discord pra ver tudo por categoria.</p>
       </section>
 
-      <section class="faq" aria-label="Axolotl SMP">
+      <section class="faq" id="smp" aria-label="Axolotl SMP">
+        <img class="cover" src="/projetos/smp.webp" alt="axolote pixelado do Axolotl SMP" width="960" height="480" loading="lazy" />
         <h2>Axolotl SMP</h2>
         <p class="divulga">O servidor de Minecraft da comunidade: survival no PC e no celular, sem pay-to-win. Status: <b>aberto</b>. No Java, o endereço é <b>axolotlsmp.jogar.io</b>. Veja <a href="/smp.html">como entrar</a> e a <a href="/wiki/">ajuda</a>.</p>
       </section>
 
-      <section class="faq" aria-label="Este site">
+      <section class="faq" id="site" aria-label="Este site">
+        <img class="cover" src="/projetos/site.webp" alt="capa do site do Axolotl BR" width="960" height="480" loading="lazy" />
         <h2>Este site</h2>
         <p class="divulga">A central do Axolotl BR. React, TypeScript e Vite, com o design system Prism. O código fica na <a href="https://github.com/Axolotl-BR">org do GitHub</a> e o estado dos serviços na página de <a href="/status/">status</a>.</p>
       </section>
 
-      <section class="faq" aria-label="Comet">
+      <section class="faq" id="comet" aria-label="Comet">
+        <img class="cover" src="/projetos/comet.webp" alt="tela inicial do Comet" width="960" height="480" loading="lazy" />
         <h2>Comet</h2>
         <p class="divulga">Baixador de vídeos pro Windows. Cola o link do YouTube, Twitter/X ou TikTok e ele baixa em vídeo, GIF de verdade ou MP3, direto na janela ou no terminal. Feito em Rust. Download e código no <a href="https://ofabiano1.github.io/comet/">site do Comet</a>.</p>
+      </section>
+
+      <section class="faq" id="prism" aria-label="Prism">
+        <img class="cover" src="/projetos/prism.webp" alt="banner do Prism" width="960" height="480" loading="lazy" />
+        <h2>Prism</h2>
+        <p class="divulga">O design system do Axolotl BR: tokens, componentes React e as regras de layout e de escrita que toda tela segue. Violeta <code>#8F00FF</code>, fundo escuro, Inter e JetBrains Mono. Este site é feito com ele. Código no <a href="https://github.com/OFabiano1/prism">GitHub</a>.</p>
+      </section>
+
+      <section class="faq" id="type" aria-label="type.">
+        <img class="cover" src="/projetos/type.webp" alt="logo do type." width="960" height="480" loading="lazy" />
+        <h2>type.</h2>
+        <p class="divulga">Um lugar quieto pra escrever. Editor de notas pro Windows, minimalista e rápido: abre, escreve, fecha. Sem conta e sem nuvem, as notas são arquivos <code>.md</code> numa pasta. Feito em Kotlin com Compose Desktop. Código no <a href="https://github.com/OFabiano1/type">GitHub</a>.</p>
+      </section>
+
+      <section class="faq" id="outros" aria-label="Outros projetos">
+        <h2>Outros projetos</h2>
+        <div class="outros">
+          <div>
+            <h3><a href="https://github.com/OFabiano1/F.R.I.D.A.Y.">F.R.I.D.A.Y.</a></h3>
+            <p class="divulga">Organizador de arquivos, pastas e vídeos pro computador. Roda 100% local. Lema: entender primeiro, organizar depois, apagar nunca.</p>
+            <div class="tags"><span>python</span><span>desktop</span></div>
+          </div>
+          <div>
+            <h3><a href="https://github.com/OFabiano1/Tetris">Tetris de terminal</a></h3>
+            <p class="divulga">Tetris direto no PowerShell, com rotação SRS e wall kicks. Só biblioteca padrão do Python.</p>
+            <div class="tags"><span>python</span><span>terminal</span><span>jogo</span></div>
+          </div>
+          <div>
+            <h3><a href="https://github.com/OFabiano1/Axolotl">Axolotl em toda linguagem</a></h3>
+            <p class="divulga">O "Axolotl!" escrito em um monte de linguagens de programação, de BF a C#. Aceita contribuição.</p>
+            <div class="tags"><span>open source</span><span>várias linguagens</span></div>
+          </div>
+        </div>
       </section>
 
       <section class="faq" aria-label="Changelog do ALT">

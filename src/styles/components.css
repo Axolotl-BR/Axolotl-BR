@@ -251,8 +251,7 @@
 .footer {
   border-top: 1px solid var(--border-subtle);
   background: var(--surface);
-  /* espaço extra embaixo pra imagem aparecer depois do conteúdo */
-  padding-block: 64px 40px;
+  padding-block: 40px 28px;
   position: relative;
   overflow: hidden;
 }
@@ -275,29 +274,22 @@
   z-index: 1;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: var(--space-12);
-  margin-bottom: var(--space-16);
-}
-
-.footer-giant {
+.footer-main {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  padding-bottom: var(--space-12);
-  margin-bottom: var(--space-12);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
-.footer-giant-title {
-  font-size: clamp(var(--font-size-h2), 6vw, var(--font-size-display));
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.footer-brand > span {
+  display: flex;
+  flex-direction: column;
 }
 
 .footer-axolote {
@@ -305,48 +297,34 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md);
-  image-rendering: auto;
+  transition: transform var(--motion-normal) var(--ease-standard);
+}
+.footer-brand:hover .footer-axolote {
+  transform: rotate(-12deg) scale(1.08);
 }
 
 .footer-title {
-  font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--font-size-body);
-  letter-spacing: 0;
-  margin-top: var(--space-4);
+  letter-spacing: 0.02em;
 }
-
-.footer-head {
-  font-family: var(--font-mono);
+.footer-tagline {
+  color: var(--text-muted);
   font-size: var(--font-size-overline);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: var(--space-3);
-}
-.footer-head::before {
-  content: '//';
-  color: var(--text-muted);
 }
 
-.footer-col {
+.footer-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin-block: var(--space-6);
 }
 
 .footer-link {
-  font-family: var(--font-sans);
   font-size: var(--font-size-body-sm);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   min-height: 36px;
   transition: color var(--motion-fast) var(--ease-standard);
 }
@@ -354,51 +332,35 @@
   color: var(--text-primary);
 }
 
-.footer-rule {
-  margin-block: var(--space-8);
-}
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.footer-copy {
-  color: var(--text-muted);
-  font-size: var(--font-size-body-sm);
-}
-
-.footer-meta {
+  gap: var(--space-3) var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px dashed var(--border-subtle);
   color: var(--text-muted);
   font-size: var(--font-size-overline);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
 }
-.footer-top {
-  color: var(--text-secondary);
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.footer-legal a {
+  color: var(--text-muted);
   transition: color var(--motion-fast) var(--ease-standard);
 }
+.footer-legal a:hover,
 .footer-top:hover {
   color: var(--prism-primary-hover);
 }
-
-@media (max-width: 880px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-  }
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.footer-legal .footer-top {
+  color: var(--text-secondary);
 }
+
 /* ───────── convite fixo no celular (ver StickyJoin.tsx) ───────── */
 .sticky-join {
   display: none;

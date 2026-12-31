@@ -218,7 +218,7 @@ html[data-lang] .axl-root {
 .proj-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: var(--space-4);
 }
 /* o wrapper do Reveal estica pra todos os cards terem a mesma altura */
@@ -242,6 +242,24 @@ html[data-lang] .axl-root {
 .proj-card:hover {
   transform: translateY(-4px);
   border-color: var(--prism-primary);
+}
+/* capa encostada nas bordas do card */
+.proj-cover {
+  display: block;
+  width: calc(100% + var(--space-6) * 2);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-1);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #0a0a0d;
+  transition: filter var(--motion-normal) var(--ease-standard);
+  filter: saturate(0.85);
+}
+.proj-card:hover .proj-cover {
+  filter: saturate(1.1);
 }
 .proj-top {
   display: flex;
@@ -274,12 +292,10 @@ html[data-lang] .axl-root {
   font-weight: 600;
   font-size: var(--font-size-body-sm);
 }
-.proj-foot {
-  margin-top: var(--space-6);
-  font-size: var(--font-size-overline);
-}
-.proj-foot a {
-  color: var(--text-muted);
+.proj-more {
+  margin-top: var(--space-8);
+  display: flex;
+  justify-content: center;
 }
 
 /* ── atualizações reais (commits) ── */

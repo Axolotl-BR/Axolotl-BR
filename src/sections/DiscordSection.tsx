@@ -23,7 +23,10 @@ export function DiscordSection() {
                 <p className="eyebrow mono">{d.eyebrow}</p>
                 <h2 className="h2 discord-title">{d.title}</h2>
                 <p className="lead discord-desc">{d.p1}</p>
-                <p className="lead discord-desc">{d.p2}</p>
+                <p className="lead discord-desc">
+                  {d.p2}{' '}
+                  <a className="discord-more" href="/comunidade-discord/">{d.more}</a>
+                </p>
               </div>
 
               <div className="discord-enter">

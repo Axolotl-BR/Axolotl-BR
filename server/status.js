@@ -109,13 +109,21 @@ async function checkWidget() {
   }
 }
 
+// presence_count do widget conta bot online junto: tira os bots que aparecem na lista
+function peopleOnline(w, guild) {
+  if (w.online === null) return null
+  const bots = guild ? guild.botNames : BOT_NAMES
+  const n = w.members.filter((m) => m.username === ALT_NAME || bots.has(m.username)).length
+  return Math.max(w.online - n, 0)
+}
+
 // widget desativado ou fora: o convite ainda diz se o Discord está de pé, mas o ALT fica "sem checagem"
 async function checkDiscord() {
   const [w, inv, guild] = await Promise.all([checkWidget(), invite(), fetchGuild()])
   return {
     discord: w !== null || inv.up,
     alt: w ? w.alt : null,
-    online: w ? w.online : null,
+    online: w ? peopleOnline(w, guild) : null,
     members: guild ? guild.people : inv.members,
     avatars: avatarsOf(w ? w.members : [], inv.fabi, guild),
   }

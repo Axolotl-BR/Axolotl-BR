@@ -29,13 +29,14 @@ import { handleNowPlaying } from './server/spotify.js'
 import { handleStatus } from './server/status.js'
 import { handleChangelog } from './server/changelog.js'
 import { handleCollect } from './server/analytics.js'
+import { handleRanking, handleRankingPost } from './server/smp.js'
 
 const checkApi = createRateLimiter(apiRateLimit)
 const checkStatic = createRateLimiter(staticRateLimit)
 const guard = createRequestGuard(MAX_CONNECTIONS)
 
 function handleApi(req, res, route) {
-  if (route !== '/api/health' && route !== '/api/now-playing' && route !== '/api/status' && route !== '/api/changelog') return false
+  if (route !== '/api/health' && route !== '/api/now-playing' && route !== '/api/status' && route !== '/api/changelog' && route !== '/api/smp') return false
   const wait = checkApi.check(clientIp(req))
   if (wait > 0) {
     respondTooManyRequests(res, wait)
@@ -44,6 +45,7 @@ function handleApi(req, res, route) {
   if (route === '/api/health') respondJson(res, { ok: true }, req.method)
   else if (route === '/api/status') handleStatus(res, req.method)
   else if (route === '/api/changelog') handleChangelog(res, req.method)
+  else if (route === '/api/smp') handleRanking(res, req.method)
   else handleNowPlaying(res, req.method)
   return true
 }
@@ -79,7 +81,12 @@ const server = createServer((req, res) => {
   }
   const rawUrl = req.url || '/'
   const route = rawUrl.split('?')[0]
-  // único POST do site: o contador de visitas (corpo minúsculo, ver server/analytics.js)
+  // o ranking que o servidor de minecraft manda (com token, ver server/smp.js)
+  if (req.method === 'POST' && route === '/api/smp') {
+    handleRankingPost(req, res)
+    return
+  }
+  // o contador de visitas (corpo minúsculo, ver server/analytics.js)
   if (req.method === 'POST' && route === '/api/pulse') {
     handleCollect(req, res)
     return
