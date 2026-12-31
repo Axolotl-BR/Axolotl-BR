@@ -70,11 +70,13 @@
       <nav class="indice" aria-label="nesta página">
         <a href="#entrar">como entrar</a>
         <a href="#comecar">primeiros passos</a>
+        <a href="#terreno">terreno</a>
         <a href="#comandos">comandos</a>
         <a href="#prism">prism e loja</a>
         <a href="#missoes">missões</a>
         <a href="#forja">forja</a>
         <a href="#lojas">lojas de baú</a>
+        <a href="#morte">caiu ou morreu</a>
         <a href="#regras">regras</a>
         <a href="#problemas">deu problema</a>
       </nav>
@@ -101,6 +103,20 @@
         </ul>
       </section>
 
+      <section aria-labelledby="terreno">
+        <h2 id="terreno">terreno</h2>
+        <p>com uma ametista na mão, clica com o botão direito num canto e depois no outro. o terreno é teu, do fundo até o céu. sem comando.</p>
+        <ul class="lista">
+          <li>os outros não quebram, não colocam bloco, não abrem teu baú e não mexem nos teus bichos. tnt, creeper e fogo também não estragam.</li>
+          <li>porta, portão e botão funcionam pra todo mundo, e a tua loja de baú continua vendendo.</li>
+          <li>pra um amigo mexer também, fica dentro do teu terreno e clica nele com a ametista. clicar de novo tira.</li>
+          <li>com a ametista na mão você vê a linha dos terrenos: roxa onde você mexe, branca onde não.</li>
+          <li>pra soltar, agacha e clica duas vezes no chão com ela.</li>
+          <li>são até 2 terrenos por pessoa, a partir de 5 x 5. tu começa com 225 blocos (um 15 x 15) e cada missão do /quests dá de 50 a 150 a mais, até 3000. cada lado vai até 50. sempre a mais de 80 blocos do spawn. no end não dá.</li>
+          <li>a primeira ametista é de graça. perdeu? tem mais nos geodos.</li>
+        </ul>
+      </section>
+
       <section aria-labelledby="comandos">
         <h2 id="comandos">comandos</h2>
         <p>onde tá escrito nick, texto, atual ou nova, põe o teu.</p>
@@ -121,6 +137,9 @@
             <tr><td><code>/forja</code></td><td>cria e recarrega itens especiais</td></tr>
             <tr><td><code>/afk</code></td><td>fica parado e ganha prism. manda de novo pra sair</td></tr>
             <tr><td><code>/loja</code></td><td>gasta teu prism</td></tr>
+            <tr><td><code>/pet</code></td><td>chama ou guarda teu axolote voador, que flutua atrás de você igual balão. compra uma vez na <code>/loja</code>. clica nele pra fazer carinho, agacha e clica pra ele sentar</td></tr>
+            <tr><td><code>/pet cor</code></td><td>troca a cor: rosa, marrom, dourado ou ciano</td></tr>
+            <tr><td><code>/glow cor</code></td><td>só obsidian+. brilho em volta de você. <code>/glow</code> apaga</td></tr>
             <tr><td><code>/skin nick</code></td><td>usa a skin desse nick</td></tr>
             <tr><td><code>/skins</code></td><td>escolhe a skin numa tela</td></tr>
             <tr><td><code>/tpa nick</code></td><td>pede pra ir até a pessoa. ela aceita, você fica parado 5 segundos e chega</td></tr>
@@ -147,6 +166,7 @@
             <tr><td>8 molduras invisíveis</td><td class="preco">80</td></tr>
             <tr><td>cabeça de creeper</td><td class="preco">100</td></tr>
             <tr><td>cabeça de piglin</td><td class="preco">100</td></tr>
+            <tr><td>axolote voador, o do <code>/pet</code></td><td class="preco">150</td></tr>
             <tr><td>molde de ferraria do adorno silêncio</td><td class="preco">300</td></tr>
             <tr><td>cabeça do dragão</td><td class="preco">800</td></tr>
             <tr><td>axolote azul no balde</td><td class="preco">1000</td></tr>
@@ -157,7 +177,7 @@
 
       <section aria-labelledby="missoes">
         <h2 id="missoes">missões e coleção</h2>
-        <p>abre <code>/quests</code> pra ver as 3 missões do dia. a fácil dá 8 bifes assados, a média dá 160 xp e a difícil dá 10 prism e 315 xp. os desafios de uma vez só dão 315 xp cada. também dá pra entregar itens raros em <code>/colecao</code>. o prism fica na tua conta e não dá pra comprar nem passar pra outra pessoa.</p>
+        <p>abre <code>/quests</code> pra ver as 3 missões do dia. a fácil dá 8 bifes assados, a média dá 160 xp e a difícil dá 10 prism e 315 xp. os desafios de uma vez só dão 315 xp cada. cada missão do dia também sobe o passe do mês, de graça: fácil vale 1 ponto, média 2 e difícil 3. 5 pontos sobem 1 nível, o prêmio cai na hora e zera todo dia 1. também dá pra entregar itens raros em <code>/colecao</code>. o prism fica na tua conta e não dá pra comprar nem passar pra outra pessoa.</p>
       </section>
 
       <section aria-labelledby="forja">
@@ -177,7 +197,14 @@
         <h2 id="lojas">lojas de baú</h2>
         <p>fora do spawn, coloca um baú ou barril teu e deixa livre o bloco de cima. põe dentro o que quer vender e prende uma placa na frente.</p>
         <p>na primeira linha escreve <code>loja</code>. na segunda, escreve <code>16 por 5</code> pra vender 16 unidades por 5 diamantes. se escrever só <code>5</code>, vende a quantidade da primeira pilha por 5 diamantes.</p>
-        <p>pra comprar, clica na loja com diamante na mão. confere a quantidade e o preço e clica de novo pra confirmar.</p>
+        <p>pra comprar, clica na placa com diamante na mão. é um clique só, então confere o preço antes. clicar no baú só mostra o que é.</p>
+      </section>
+
+      <section aria-labelledby="morte">
+        <h2 id="morte">caiu ou morreu</h2>
+        <p>levou o golpe final, você cai por 30 segundos. alguém agacha do teu lado por 5 segundos e te salva. caído não dá pra usar comando nem teleporte, e sair do jogo mata.</p>
+        <p>morreu, teus itens ficam num túmulo: uma cabeça com a tua skin. o chat diz onde. clica nele pra pegar tudo. só você abre por 3 horas, depois qualquer um.</p>
+        <p>tem 3 totens raros. o do aether e o do end te levantam. o do nether salva os outros mais rápido, mas quem carrega ele morre direto.</p>
       </section>
 
       <section aria-labelledby="regras">
@@ -196,7 +223,7 @@
         <h2 id="problemas">deu problema</h2>
         <details>
           <summary>não consigo quebrar nem colocar nada</summary>
-          <p>você ainda tá no spawn. passa da linha de ametista no chão por qualquer uma das 4 saídas.</p>
+          <p>você ainda tá no spawn. passa da linha de ametista no chão por qualquer uma das 4 saídas. se já saiu, é o terreno de alguém: segura uma ametista que aparece de quem é.</p>
         </details>
         <details>
           <summary>esqueci a senha</summary>
