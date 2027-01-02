@@ -90,13 +90,13 @@ const pt = {
     ],
     shotsAlt: ['colinas com cerejeiras no mundo do Axolotl SMP', 'paredão de montanha com cerejeiras no topo'],
     forgeTitle: 'itens que só existem aqui',
-    forgeLead: 'Saem da /forja: prism, diamante e a ferramenta base. Dá pra vender pra outro player.',
+    forgeLead: 'Saem do /itens: prism, diamante e a ferramenta base. Dá pra vender pra outro player.',
     forge: [
       ['prism_pickaxe', 'Prism Pickaxe', 'quebra pedra em 3×3'],
       ['excavator', 'Excavator', 'cava em 3×3'],
       ['timber_axe', 'Timber Axe', 'o machado das árvores'],
-      ['void_blade', 'Void Blade', 'a espada da forja'],
-      ['prism_compass', 'Prism Compass', 'guarda até 5 lugares'],
+      ['void_blade', 'Void Blade', 'a espada que corta em linha reta'],
+      ['prism_compass', 'Warp Compass', 'volta pra até 5 magnetitas'],
     ],
     moreTitle: 'o que tem lá',
     more: [
@@ -363,13 +363,13 @@ const en: Copy = {
     ],
     shotsAlt: ['hills with cherry trees in the Axolotl SMP world', 'mountain wall with cherry trees on top'],
     forgeTitle: 'items you only find here',
-    forgeLead: 'They come from /forja: prism, diamonds and the base tool. You can sell them to other players.',
+    forgeLead: 'They come from /itens: prism, diamonds and the base tool. You can sell them to other players.',
     forge: [
       ['prism_pickaxe', 'Prism Pickaxe', 'mines stone in 3×3'],
       ['excavator', 'Excavator', 'digs in 3×3'],
       ['timber_axe', 'Timber Axe', 'the tree axe'],
       ['void_blade', 'Void Blade', 'the forge sword'],
-      ['prism_compass', 'Prism Compass', 'saves up to 5 places'],
+      ['prism_compass', 'Warp Compass', 'warps back to up to 5 lodestones'],
     ],
     moreTitle: "what's in there",
     more: [
